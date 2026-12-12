@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MINOTAURO Ops: autorización</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">MINOTAURO Ops</p>
+      <h1 id="title">Autorización recibida</h1>
+      <p class="lead" id="lead">Copia la dirección completa y pégala en la terminal donde ejecutaste <code>auth login</code>.</p>
+    </header>
+
+    <section id="ok">
+      <label for="url">Dirección para pegar en la terminal</label>
+      <textarea id="url" rows="4" readonly></textarea>
+      <button id="copy" type="button">Copiar</button>
+      <p class="note" id="copied" hidden>Copiado. Ya puedes cerrar esta página.</p>
+      <p class="note">Esta página no envía nada a ningún servidor. El código solo sirve una vez, por pocos minutos, y solo junto con la clave que guarda la terminal.</p>
+    </section>
+
+    <section id="error" hidden>
+      <p class="error">Mercado Libre no autorizó la aplicación: <code id="error-text"></code></p>
+      <p>Vuelve a ejecutar <code>auth login</code> en la terminal e inténtalo de nuevo con la cuenta principal de vendedor.</p>
+    </section>
+
+    <section id="empty" hidden>
+      <p>Esta página recibe la respuesta de Mercado Libre después de autorizar MINOTAURO Ops. No hay ningún código en la dirección actual.</p>
+      <p><a href="./">Qué es MINOTAURO Ops</a></p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var show = function (id) { document.getElementById(id).hidden = false; };
+      var hide = function (id) { document.getElementById(id).hidden = true; };
+
+      if (params.get("error")) {
+        hide("ok");
+        show("error");
+        document.getElementById("title").textContent = "Autorización rechazada";
+        document.getElementById("lead").textContent = "";
+        document.getElementById("error-text").textContent =
+          params.get("error") + (params.get("error_description") ? ": " + params.get("error_description") : "");
+        return;
+      }
+
+      if (!params.get("code")) {
+        hide("ok");
+        show("empty");
+        document.getElementById("title").textContent = "Página de autorización";
+        document.getElementById("lead").textContent = "";
+        return;
+      }
+
+      var field = document.getElementById("url");
+      field.value = window.location.href;
+
+      document.getElementById("copy").addEventListener("click", function () {
+        var done = function () { show("copied"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(field.value).then(done, function () {
+            field.select();
+            document.execCommand("copy");
+            done();
+          });
+        } else {
+          field.select();
+          document.execCommand("copy");
+          done();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

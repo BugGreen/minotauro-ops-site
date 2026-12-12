@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MINOTAURO Ops</title>
+  <meta name="description" content="Herramienta interna de MINOTAURO para consultar sus publicaciones, ventas, envíos y facturación en Mercado Libre Colombia. Solo lectura.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Aplicación interna · Mercado Libre Colombia</p>
+      <h1>MINOTAURO Ops</h1>
+      <p class="lead">Herramienta de uso propio de MINOTAURO, vendedor de accesorios en Mercado Libre Colombia. Ayuda al equipo a saber qué productos faltan en bodega y qué debe despachar cada día.</p>
+    </header>
+
+    <section>
+      <h2>Qué hace</h2>
+      <ul>
+        <li>Lee las publicaciones de la cuenta y su stock disponible, incluido el stock en Mercado Libre Full.</li>
+        <li>Lee las órdenes y los envíos para saber qué despachar hoy y cuál es la fecha límite de despacho.</li>
+        <li>Lee la facturación y las métricas de publicidad de la cuenta para el control de costos.</li>
+        <li>Compara las ventas con el inventario físico de la bodega y avisa al equipo cuando falta un producto.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Qué no hace</h2>
+      <ul>
+        <li>No modifica publicaciones, precios ni stock. La aplicación solo tiene permisos de lectura.</li>
+        <li>No guarda nombres, direcciones, teléfonos, correos ni documentos de los compradores.</li>
+        <li>No se ofrece a otros vendedores. Solo se usa con la cuenta de MINOTAURO.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quién la usa</h2>
+      <p>El equipo de MINOTAURO: el dueño de la cuenta y el personal de bodega en Colombia. El acceso a la cuenta lo autoriza únicamente el titular de la cuenta de vendedor.</p>
+    </section>
+
+    <section>
+      <h2>Datos y seguridad</h2>
+      <ul>
+        <li>La conexión con Mercado Libre usa la autorización oficial (OAuth 2.0 con PKCE).</li>
+        <li>Las credenciales se guardan fuera del código y nunca se comparten.</li>
+        <li>Los datos se guardan en un servidor privado de MINOTAURO y solo se usan para la operación interna.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contacto</h2>
+      <p>MINOTAURO en Mercado Libre: <span id="store-link">enlace pendiente</span></p>
+    </section>
+
+    <footer>
+      <p>MINOTAURO Ops · Colombia</p>
+    </footer>
+  </main>
+</body>
+</html>
